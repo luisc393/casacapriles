@@ -1,0 +1,70 @@
+/* Casa Capriles · tinta, papel y una gota de rúbrica */
+:root{color-scheme:light dark;--papel:#F2ECDF;--papel2:#E9E1D0;--blanco:#FBF8F1;--tinta:#1C2B4B;--pizarra:#4A5672;--rubrica:#8E2F25;--filete:#B9AE97;
+  --noche:#1C2B4B;--crema:#F2ECDF;--clave-noche:#C9705F;--r-casa:#8E2F25;--r-capriles:#1C2B4B;--r-lizarraga:#4F6136;--r-fanianos:#8E2F25;--r-riera:#97702B;
+  --titulo:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--texto:"EB Garamond","Garamond",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--papel:#111827;--papel2:#1B2540;--blanco:#172036;--tinta:#ECE5D5;--pizarra:#A9B0C2;--rubrica:#D58A79;--filete:#48536F;--r-casa:#D58A79;--r-capriles:#9DB0DC;--r-lizarraga:#A3B884;--r-fanianos:#D58A79;--r-riera:#D9B56E}}
+:root[data-theme=dark]{color-scheme:dark;--papel:#111827;--papel2:#1B2540;--blanco:#172036;--tinta:#ECE5D5;--pizarra:#A9B0C2;--rubrica:#D58A79;--filete:#48536F;--r-casa:#D58A79;--r-capriles:#9DB0DC;--r-lizarraga:#A3B884;--r-fanianos:#D58A79;--r-riera:#D9B56E}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--papel);color:var(--tinta);font:18px/1.5 var(--texto)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--rubrica);outline-offset:3px}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}h1,h2{font-family:var(--titulo);font-weight:400;text-wrap:balance}
+#arbol{position:fixed;inset:0}
+
+/* ---- Árbol ---- */
+#arbol{background:var(--papel);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#arbol:active{cursor:grabbing}
+#arbol header{position:absolute;z-index:3;top:0;left:0;display:flex;align-items:center;gap:14px;padding:14px 18px;pointer-events:none}
+#volver{pointer-events:auto;width:44px;height:52px;display:grid;place-items:center}#volver .sim{height:48px;width:auto}.sim .t{fill:currentColor}.sim .k{fill:var(--rubrica)}#arbol header a{pointer-events:auto;color:inherit}
+#arbol h1{font-size:1.7rem;line-height:1}#arbol header p{font-size:.95rem;font-style:italic;color:var(--pizarra)}
+.ramas{position:absolute;inset:0;width:100%;height:100%}
+.mundo{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.nodo{position:absolute;left:0;top:0;width:0;height:0;--r:var(--r-casa);--w:88px}
+.r-capriles{--r:var(--r-capriles)}.r-lizarraga{--r:var(--r-lizarraga)}.r-fanianos{--r:var(--r-fanianos)}.r-riera{--r:var(--r-riera)}
+.persona{position:absolute;width:148px;left:-74px;top:-55px;display:grid;justify-items:center}
+.arco{display:block;width:var(--w);aspect-ratio:.8;border-radius:99px 99px 0 0;overflow:hidden;background:var(--blanco);border:2px solid var(--r);box-shadow:0 0 0 3px var(--papel),0 0 0 4px var(--r),0 8px 20px -6px rgba(15,24,48,.4);transition:box-shadow .25s}
+.arco img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.02)}
+.arco i,.tira i,.chips i{display:grid;place-items:center;width:100%;height:100%;font:italic 400 1.6rem/1 var(--titulo);color:var(--r,var(--rama));padding-top:14%}
+.nombre{margin-top:9px;padding:1px 7px 2px;background:var(--papel);font:500 14.5px/1.16 var(--titulo);text-wrap:balance;border-radius:3px}
+.anos{padding:0 7px 2px;background:var(--papel);font-size:14px;line-height:1.15;color:var(--pizarra);border-radius:3px}
+.g4,.g5{--w:66px}.g4 .persona,.g5 .persona{width:104px;left:-52px;top:-41px}.g4 .nombre,.g5 .nombre{font-size:13px;padding-inline:3px}.g4 .arco i,.g5 .arco i{font-size:1.25rem}
+.elegida .arco{box-shadow:0 0 0 3px var(--papel),0 0 0 7px var(--r),0 10px 26px -6px rgba(15,24,48,.5)}
+.clave{position:absolute;left:-24px;top:-92px;width:48px;height:46px;display:grid;place-items:end center}
+.g4 .clave{top:-77px}
+.clave b{display:block;position:relative;width:27px;height:31px;background:var(--rubrica);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%)}
+.clave b::before,.clave b::after{content:"";position:absolute;left:50%;top:44%;width:11px;height:2px;margin:-1px 0 0 -5.5px;background:var(--papel);transition:transform .3s}.clave b::after{transform:rotate(90deg)}.clave.abierta b::after{transform:none}
+.clave:not(.abierta) b{animation:late 2.6s ease-in-out infinite}
+@keyframes late{50%{transform:translateY(-4px)}}@keyframes sube{from{opacity:0;transform:translateY(14px)}}@keyframes cae{from{transform:translateY(-60vh) rotate(-30deg)}70%{transform:translateY(0)}85%{transform:translateY(-10px)}}
+.g0 .persona{top:-18px}.grano{width:32px;height:40px;background:var(--rubrica);clip-path:polygon(0 0,100% 0,75% 100%,25% 100%);animation:cae .9s cubic-bezier(.5,0,.8,.6) both}
+.g0 .nombre{font-size:17px;margin-top:14px}
+.lejos .anos{display:none}.lejos .nombre{font-size:17px}.muylejos .nombre,.lejos .g4 .nombre,.lejos .g5 .nombre{visibility:hidden}
+.guia{position:absolute;z-index:2;left:50%;bottom:86px;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;font-style:italic;font-size:1.1rem;padding:.2rem .9rem;background:var(--papel);transition:opacity .5s;pointer-events:none}.guia.ida{opacity:0}
+.mandos{position:absolute;z-index:3;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.mandos button{pointer-events:auto;min-height:44px;padding:0 15px;background:var(--blanco);border:1px solid var(--filete);font-size:1.02rem;white-space:nowrap}.mandos button:hover{border-color:var(--tinta)}
+.mandos span{display:flex}.mandos span button{width:44px;padding:0;font-size:1.35rem}.mandos span button+button{border-left:0}
+
+.ficha{position:absolute;z-index:4;background:var(--blanco);cursor:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;border-top:5px solid var(--rama);box-shadow:0 0 50px -12px rgba(15,24,48,.45);animation:sube .4s both}
+.cerrar{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:1.7rem;line-height:1;z-index:2;background:var(--blanco)}
+.cuerpo{padding:20px 24px 30px;display:grid;gap:12px}
+.cuerpo figure img{display:block;width:100%;max-height:44vh;object-fit:cover;object-position:50% 22%}figcaption{font-size:.95rem;font-style:italic;color:var(--pizarra);padding-top:5px}
+.rel,.tira small{color:var(--rama);font-size:1rem}.cuerpo h2{font-size:1.75rem;line-height:1.1;margin-top:-8px;outline:0}
+.vida{list-style:none;color:var(--pizarra);line-height:1.35}.vida span::before{content:"· "}
+.enlaces{display:grid;gap:8px}.enlaces a{display:flex;align-items:center;min-height:44px;padding:4px 14px;background:var(--tinta);color:var(--blanco);text-decoration:none}
+.cuerpo h3{font:400 1.05rem var(--titulo);margin-top:6px}.chips{display:grid;gap:6px;margin-top:-6px}
+.chips button{display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;line-height:1.15;border:1px solid var(--filete);padding:4px 10px 4px 5px}.chips button:hover{border-color:var(--tinta)}
+.chips img,.chips i{flex:none;width:36px;height:45px;border-radius:20px 20px 0 0;object-fit:cover;filter:grayscale(1) sepia(.2)}.chips i{background:var(--papel2);font-size:1rem}
+.tira{display:none}
+@media(min-width:860px){.ficha{right:20px;top:20px;bottom:20px;width:390px;overflow:auto}.mandos{justify-content:flex-start}}
+@media(max-width:859.9px){
+  .ficha{left:0;right:0;bottom:0;max-height:104px;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+  .ficha.entera{max-height:84%;overflow:auto}.ficha.entera .tira{display:none}.ficha:not(.entera) .cuerpo{visibility:hidden}
+  .ficha.entera .cerrar{position:sticky;display:block;top:6px;margin:6px 6px -50px auto;background:var(--blanco);border-radius:50%}
+  .tira{display:flex;width:100%;height:99px;align-items:center;gap:14px;text-align:left;padding:8px 54px 8px 16px}
+  .tira img,.tira i{flex:none;width:60px;height:75px;border-radius:32px 32px 0 0;object-fit:cover;filter:grayscale(1) sepia(.2)}.tira i{background:var(--papel2)}
+  .tira span{display:grid;line-height:1.15}.tira strong{font:400 1.18rem/1.12 var(--titulo)}.tira em{font-size:1rem;text-decoration:underline;text-underline-offset:3px;color:var(--pizarra)}.tira small{font-size:.92rem}
+  .ficha:not([hidden])~*,#arbol:has(.ficha:not([hidden])) .mandos{bottom:118px}
+  .mandos{gap:6px;left:8px;right:8px}.mandos button{padding:0 11px;font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
