@@ -29,7 +29,7 @@ export function montarPortal(caja, svgSimbolo) {
   const tex = grano();
   const piedra = new T.MeshStandardMaterial({ color: 0xEADFC9, roughness: .78, roughnessMap: tex, bumpMap: tex, bumpScale: .5 });
   const letra = new T.MeshStandardMaterial({ color: 0xF6EFDF, roughness: .42, metalness: .05, transparent: true });
-  const clave = new T.MeshStandardMaterial({ color: 0xA83A2C, roughness: .5, bumpMap: tex, bumpScale: .3 });
+  const clave = new T.MeshStandardMaterial({ color: 0xA83A2C, roughness: .5, bumpMap: tex, bumpScale: .3, transparent: true });
   const madera = new T.MeshStandardMaterial({ color: 0x20335E, roughness: .5, metalness: .12 });
   const laton = new T.MeshStandardMaterial({ color: 0xC9A66B, roughness: .3, metalness: .85 });
 
@@ -83,7 +83,12 @@ export function montarPortal(caja, svgSimbolo) {
   function medir() { W = caja.clientWidth || 1; H = caja.clientHeight || 1; r.setSize(W, H); cam.aspect = W / H;
     // en vertical, el símbolo ocupa la parte alta y deja sitio al nombre
     const ocupa = W < H ? .5 : .56, tan = Math.tan(cam.fov * Math.PI / 360);
-    dist = Math.max(140 / (2 * tan * ocupa), 126 / (2 * tan * cam.aspect * .8)); alza = W < H ? .15 : .175; cam.updateProjectionMatrix(); }
+    dist = Math.max(140 / (2 * tan * ocupa), 126 / (2 * tan * cam.aspect * .8)); alza = W < H ? .15 : .175; cam.updateProjectionMatrix();
+    // la piedra clave nunca toca el menú ni el umbral el nombre: si no cabe, el Portal se aleja un poco
+    const c = caja.getBoundingClientRect().top, menu = document.querySelector('.cab'), nombre = document.querySelector('.umbral .logo'); if (!menu || !nombre) return;
+    const techo = menu.getBoundingClientRect().bottom - c + 22, piso = nombre.getBoundingClientRect().top - c - 14, y = (py, pz) => { const p = new T.Vector3(0, py, pz).project(cam); return (1 - p.y) / 2 * H; };
+    cam.clearViewOffset(); let sube, baja; for (let i = 0; i < 40; i++) { cam.position.set(0, 90, dist); cam.lookAt(0, 74, 0); cam.updateMatrixWorld(); sube = y(132.5, 14); baja = y(-3, 24); if (baja - sube <= piso - techo) break; dist *= 1.02; }
+    alza = Math.min(alza, (sube - techo) / H); alza = Math.max(alza, (baja - piso) / H); }
   const ro = new ResizeObserver(medir); ro.observe(caja); medir();
 
   let giro = 0, tira = 0, vel = 0, agarre = null, puntero = 0;
@@ -100,7 +105,7 @@ export function montarPortal(caja, svgSimbolo) {
     if (agarre === null) tira *= .965; tira = Math.max(-1, Math.min(1, tira));
     const mece = quieto ? -.32 : Math.sin(t * .42 - 1.1) * .42 + puntero * .12;
     giro = (mece + tira * .8) * (1 - suave(tramo(a, 0, .4))); g.rotation.y = giro;
-    const cae = e || rebote(tramo(t, .9, 2)); piedraClave.position.y = (1 - cae) * 46; piedraClave.visible = e || t > .9;
+    const cae = e || rebote(tramo(t, .9, 2)); piedraClave.position.y = (1 - cae) * 12; clave.opacity = e || suave(tramo(t, .9, 1.4)); piedraClave.visible = e || t > .9;
     const sale = e || suave(tramo(t, .3, 1.6)), seVa = suave(tramo(a, .04, .3));
     letras.position.z = -1.5 + sale * 5 + seVa * 16; letra.opacity = 1 - seVa; letras.visible = seVa < 1; letras.children.forEach(m => m.castShadow = seVa < .3);
     const p = suave(tramo(a, .12, .72)), rendija = (e || suave(tramo(t, 1.6, 3))) * .035;
